@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../assets/fonts/Geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-geist: 'Geist';
+
+  /* Los dos verdes del logotipo de Cayman. */
+  --color-brand: #3aaa35;
+  --color-brand-dark: #006633;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #128c7e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-gray-900 font-geist antialiased;
+  interpolate-size: allow-keywords;
+}
+
+:focus-visible {
+  @apply outline-3 outline-offset-2 outline-brand/50;
+}
+
+a,
+button {
+  @apply cursor-pointer disabled:cursor-not-allowed;
+}
