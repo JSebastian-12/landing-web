@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { categoryOf } from '#/lib/categories'
 import { whatsappUrl } from '#/lib/env'
+import { trackWhatsappClick } from '#/lib/meta-pixel'
 
 const AUTOPLAY_MS = 6000
 
@@ -74,6 +75,7 @@ export function ModelCarousel({ models }: ModelCarouselProps) {
             href={whatsappUrl(current.name)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsappClick(current.name)}
             className="flex items-center gap-2.5 rounded-full bg-whatsapp px-6 py-3.5 font-semibold text-neutral-950 shadow-lg shadow-black/30 transition hover:bg-[#3ee07a] active:scale-[0.98]"
           >
             <MessageCircle className="size-5" aria-hidden />
