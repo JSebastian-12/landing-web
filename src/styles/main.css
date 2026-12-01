@@ -35,3 +35,11 @@ a,
 button {
   @apply cursor-pointer disabled:cursor-not-allowed;
 }
+
+/* Entrada del nombre y el botón al cambiar de modelo. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

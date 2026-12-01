@@ -1,6 +1,8 @@
 import type { PublicLandingModel } from '#/lib/types'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { categoryOf } from '#/lib/categories'
+import { whatsappUrl } from '#/lib/env'
 
 const AUTOPLAY_MS = 6000
 
@@ -8,6 +10,8 @@ interface ModelCarouselProps {
   /** Ya filtrados y con al menos uno. Cambiar la lista (otro filtro) se hace con `key`, que reinicia el índice. */
   models: PublicLandingModel[]
 }
+
+const arrowClass = 'absolute top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-white/10 p-2.5 text-white backdrop-blur-md transition hover:bg-white/25 max-sm:hidden'
 
 export function ModelCarousel({ models }: ModelCarouselProps) {
   const [index, setIndex] = useState(0)
@@ -30,7 +34,7 @@ export function ModelCarousel({ models }: ModelCarouselProps) {
     <section
       aria-roledescription="carrusel"
       aria-label="Modelos"
-      className="relative size-full overflow-hidden bg-neutral-950"
+      className="relative size-full overflow-hidden bg-black"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onKeyDown={(e) => {
@@ -47,51 +51,66 @@ export function ModelCarousel({ models }: ModelCarouselProps) {
           alt={model.name}
           aria-hidden={i !== index}
           loading={i === 0 ? 'eager' : 'lazy'}
-          className={`absolute inset-0 size-full object-contain transition-opacity duration-700 ${
-            i === index ? 'opacity-100' : 'opacity-0'
+          // El zoom lento solo en la activa: la imagen respira mientras se lee.
+          className={`absolute inset-0 size-full object-cover transition-[opacity,scale] duration-[1000ms,7000ms] ease-out motion-reduce:transition-none ${
+            i === index ? 'scale-105 opacity-100' : 'scale-100 opacity-0'
           }`}
         />
       ))}
 
-      <p
-        aria-live="polite"
-        className="absolute right-4 bottom-4 max-w-[80%] rounded-lg bg-black/60 px-4 py-2 text-right text-xl font-semibold text-white backdrop-blur-sm sm:right-8 sm:bottom-8 sm:text-3xl"
-      >
-        {current.name}
-      </p>
+      {/* Degradado abajo para que el nombre y el botón se lean sobre cualquier foto. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
+
+      <div key={current.id} className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-5 px-5 pb-8 sm:px-12 sm:pb-12 animate-[rise_600ms_ease-out] motion-reduce:animate-none">
+        <div aria-live="polite">
+          <p className="text-sm text-white/70 sm:text-base">{categoryOf(current.category).singular}</p>
+          <h2 className="max-w-3xl text-4xl leading-none font-bold tracking-tight text-balance text-white sm:text-6xl lg:text-7xl">
+            {current.name}
+          </h2>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-5">
+          <a
+            href={whatsappUrl(current.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2.5 rounded-full bg-whatsapp px-6 py-3.5 font-semibold text-neutral-950 shadow-lg shadow-black/30 transition hover:bg-[#3ee07a] active:scale-[0.98]"
+          >
+            <MessageCircle className="size-5" aria-hidden />
+            Consultar por WhatsApp
+          </a>
+
+          {count > 1 && (
+            <div className="flex items-center gap-1.5">
+              {models.map((model, i) => (
+                <button
+                  key={model.id}
+                  type="button"
+                  aria-label={`Ver ${model.name}`}
+                  aria-current={i === index}
+                  onClick={() => setIndex(i)}
+                  // Área táctil más alta que la barra visible.
+                  className="group py-3"
+                >
+                  <span className={`block h-1 rounded-full transition-all duration-300 ${
+                    i === index ? 'w-8 bg-white' : 'w-3 bg-white/40 group-hover:bg-white/70'
+                  }`}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
 
       {count > 1 && (
         <>
-          <button
-            type="button"
-            aria-label="Modelo anterior"
-            onClick={() => go(-1)}
-            className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/70"
-          >
-            <ChevronLeft className="size-7" />
+          <button type="button" aria-label="Modelo anterior" onClick={() => go(-1)} className={`${arrowClass} left-4 sm:left-6`}>
+            <ChevronLeft className="size-6" />
           </button>
-          <button
-            type="button"
-            aria-label="Modelo siguiente"
-            onClick={() => go(1)}
-            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/70"
-          >
-            <ChevronRight className="size-7" />
+          <button type="button" aria-label="Modelo siguiente" onClick={() => go(1)} className={`${arrowClass} right-4 sm:right-6`}>
+            <ChevronRight className="size-6" />
           </button>
-          <div className="absolute bottom-4 left-4 flex gap-2 sm:bottom-8 sm:left-8">
-            {models.map((model, i) => (
-              <button
-                key={model.id}
-                type="button"
-                aria-label={`Ver ${model.name}`}
-                aria-current={i === index}
-                onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all ${
-                  i === index ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
-                }`}
-              />
-            ))}
-          </div>
         </>
       )}
     </section>
