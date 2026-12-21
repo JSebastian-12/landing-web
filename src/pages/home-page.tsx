@@ -48,7 +48,7 @@ export function HomePage() {
       {/* Sobre la imagen: sin fondo propio, solo un degradado para que se lea. */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-center bg-linear-to-b from-black/50 to-transparent px-4 pt-5 pb-16 sm:pt-7">
         <img
-          src="/isologo.svg"
+          src={`${import.meta.env.BASE_URL}isologo.svg`}
           alt={COMPANY_LABEL}
           className="h-9 w-auto brightness-0 invert drop-shadow-[0_2px_8px_rgb(0_0_0/0.45)] sm:h-11"
         />

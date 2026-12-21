@@ -8,6 +8,8 @@ import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig(({ mode }) => {
   return {
+    // relativo: sirve igual en /landing-web/ (GitHub Pages) que en un dominio propio
+    base: './',
     plugins: [
       react(),
       babel({ presets: [reactCompilerPreset()] }),
