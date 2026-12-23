@@ -20,6 +20,9 @@ export const COMPANY_LABEL = required('VITE_COMPANY_LABEL', import.meta.env.VITE
 const WHATSAPP_NUMBER = '51989260098'
 
 export function whatsappUrl(modelName: string): string {
-  const text = `Hola, vengo de la landing de ${COMPANY_LABEL}. Quiero más información sobre la ${modelName}.`
+  // La campaña del anuncio, para que el vendedor sepa de dónde llega el cliente.
+  const campaign = new URLSearchParams(window.location.search).get('utm_campaign')?.trim()
+  const ref = campaign ? ` (Ref: ${campaign})` : ''
+  const text = `Hola, vengo de la landing de ${COMPANY_LABEL}. Quiero más información sobre la ${modelName}.${ref}`
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
