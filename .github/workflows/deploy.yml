@@ -36,7 +36,7 @@ jobs:
           VITE_API_URL: ${{ vars.VITE_API_URL || 'https://api-landing.grupocayman.pe/api/v1' }}
           VITE_COMPANY_CODE: ${{ vars.VITE_COMPANY_CODE || 'CY' }}
           VITE_COMPANY_LABEL: ${{ vars.VITE_COMPANY_LABEL || 'Cayman' }}
-          VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
+          VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID || '1211466944584084' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
